@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+---
+<Base title="404" description="Page not found.">
+  <section>
+    <h1><span class="prompt">&gt;</span> 404: page not found</h1>
+    <p>Nothing lives at this address.</p>
+    <p><a href={url('/')}>cd ~</a></p>
+  </section>
+</Base>
