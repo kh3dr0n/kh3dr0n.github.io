@@ -1,0 +1,115 @@
+name: Marwen Kheder
+title: Senior Software Engineer
+location: Munich, Germany
+links:
+  linkedin: https://www.linkedin.com/in/khedermarwen
+  github: https://github.com/kh3dr0n
+summary: >-
+  Senior Software Engineer specializing in **scalable**, **high-performance** backend systems.
+  Proven expertise in **Kotlin/JVM**, **functional programming** (Arrow-KT), and **non-blocking I/O**
+  for building efficient, **observable** applications handling significant load.
+skills:
+  - label: Programming Languages
+    items: [Kotlin, Ruby, TypeScript, Javascript, Shell]
+  - label: Frameworks/Libraries
+    items: [Ratpack, DropWizard, Ktor, Arrow-KT, Dagger, Rails, Express]
+  - label: Databases
+    items: [PostgreSQL, Memcached, Elasticsearch, Redis]
+  - label: Cloud/DevOps
+    items: [AWS, Docker, Kubernetes, Terraform, Ansible, Git, CI/CD (Jenkins/GitLab CI/etc.), Chaos Mesh, Toxiproxy]
+  - label: Concepts
+    items: [Microservices Architecture, Functional Programming, Non-Blocking I/O, REST APIs, GraphQL, System Design, Observability, Agile Methodologies]
+experience:
+  - company: New Relic
+    location: Remote, DE
+    roles:
+      - { title: Senior Software Engineer, start: Jul 2024, end: Present }
+      - { title: Software Engineer, start: Nov 2022, end: Jun 2024 }
+    summary: Developed and maintained 5+ tier-1 microservices processing over millions requests per minute.
+    bullets:
+      - Engineered backend services using **Kotlin/JVM**, managed infrastructure-as-code with **Terraform**, and deployed containerized applications via **Docker/Kubernetes**.
+      - Managed system availability and incident response through participation in **on-call** rotations.
+      - Improved system reliability, by introducing fallback systems and scenarios.
+      - Organized and executed chaos testing scenarios using **Chaos Mesh** and **Toxiproxy** to proactively identify and mitigate potential system failures.
+      - Mentored 2 engineers on best practices in Kotlin and coroutines, and helped them onboard the team.
+      - Contributed to cloud migration from on-premises/private cloud to AWS.
+      - Authored multiple documents detailing and explaining future features architecture, design and rollout.
+      - Collaborated with cross-functional teams on feature development, support, and migration initiatives.
+      - Designed and delivered internal functionalities to reduce support requests from other teams.
+      - Build **Agentic automations** and **agents** to improve security and decrease the attack surface.
+      - Introduce AI skills, tooling and concepts to increase productivity, fast prototyping and COGS reduction.
+  - company: Temedica
+    location: Munich, DE
+    roles:
+      - { title: Lead Software Engineer, start: Oct 2021, end: Oct 2022 }
+      - { title: Software Engineer, start: Jul 2020, end: Sep 2021 }
+    summary: Led backend development for two mobile products (iOS/Android), serving few hundreds users.
+    bullets:
+      - Developed backend systems and created new features using **Ruby**, **Rails**, **Node JS**, **GraphQL**.
+      - Provided support for the mobile development team using **TypeScript** and React Native.
+      - Supported moving services to Docker and Kubernetes.
+      - Optimized database structure, queries, caching strategies and API logic, resulting in a 5x improvement in API response times.
+      - Coordinated technology migration for the mobile app from web based to React Native.
+      - Led and managed a team of 3 engineers.
+      - Documented application design and architecture for product demonstrations and knowledge transfer.
+  - company: Klarx
+    location: Munich, DE
+    roles:
+      - { title: DevOps & Infrastructure | Backend engineer, start: Feb 2018, end: Jun 2022 }
+    summary: Joined as an early engineer, developing key backend functionalities for the core rental platform using Ruby on Rails.
+    bullets:
+      - Developed backend features using Ruby on Rails, **PostgreSQL**, **Memcached**, **ElasticSearch**.
+      - Implemented the search functionality using ElasticSearch and integrated it within the whole system.
+      - Implemented A/B testing for the front store website.
+      - Built an internal JS common library and standardized some UI functionalities.
+      - Introduced **Blue-Green** deployment.
+      - Migrated to a different cloud provider (from Linode to DigitalOcean) and used **Ansible** to configure multiple instances.
+      - Executed **Postgres** Database migration to managed database.
+      - Created a read-only database instance and integrated with the select queries.
+      - Mentored 1 junior engineer on DevOps practices, including infrastructure automation and monitoring.
+      - Introduced **observability** and **monitoring** using New Relic.
+      - Improved CI/CD pipelines using **CircleCi**, reducing deployment time by half.
+  - company: Part Time Software developer
+    location: Tunis, TN
+    roles:
+      - { title: Part Time Software developer, start: Nov 2012, end: Jan 2018 }
+    summary: >-
+      Gained foundational experience across diverse domains while pursuing Bachelor's and Master's degrees.
+      Developed skills in JavaScript (game development), backend development (Php, Laravel, Node JS),
+      Linux systems administration, and DevOps practices through projects with companies including
+      Pixel Trade, Acteur Micro, Promia.tn, 365 Lundis, and Domesting.
+    bullets: []
+education:
+  - school: Faculty of Sciences de Tunis
+    location: Tunis, TN
+    start: "2012"
+    end: "2018"
+    degree: Bachelor & Master of Science, Computer Science
+volunteering:
+  - org: ReDI School of Digital Integration
+    location: Munich, DE
+    start: Mar 2024
+    end: Jun 2024
+    description: "Backend teacher: teaching advanced backend courses with Python."
+  - org: Mourakiboun (Civil Rights and Social Action)
+    location: Munich, DE
+    start: "2019"
+    end: Present
+    description: "Coordinator: Tunisian election observation within the Munich area."
+  - org: Tunisian Network Munich
+    location: Munich, DE
+    start: "2024"
+    end: "2025"
+    items:
+      - Deploying at scale talk
+      - System design workshop
+languages:
+  - Arabic (Native)
+  - French (Professional)
+  - English (Fluent)
+  - German (B1)
+hobbies:
+  - Homelab/Self hosting
+  - Endurance sports
+  - Snowboarding
+  - Cooking
