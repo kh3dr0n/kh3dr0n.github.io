@@ -4,17 +4,34 @@ import { site } from '../data/site';
 import scene from '../data/scene.html.txt?raw';
 
 const year = new Date().getFullYear();
+
+// Birds glide back and forth across the visible sky (screen width), flapping as they go.
+const birds = [
+  { row: 0, dur: 46, delay: -8, flap: 0.5 },
+  { row: 0.9, dur: 34, delay: -20, flap: 0.42 },
+  { row: 1.6, dur: 58, delay: -35, flap: 0.6 },
+];
 ---
 <footer class="site-footer">
-  <div class="scene-wrap" aria-hidden="true">
-    <pre class="scene" set:html={scene} />
-  </div>
   <div class="container row">
     <span class="muted">&copy; {year} Marwen Kheder</span>
     <ul>
       <li><a href={site.linkedin} rel="me noopener">LinkedIn</a></li>
       <li><a href={site.github} rel="me noopener">GitHub</a></li>
     </ul>
+  </div>
+  <div class="scene-wrap" aria-hidden="true">
+    <div class="scene-box">
+      <pre class="scene" set:html={scene} />
+    </div>
+    {
+      birds.map((b) => (
+        <span class="bird" style={`--row:${b.row};--dur:${b.dur}s;--delay:${b.delay}s;--flap:${b.flap}s`}>
+          <span class="up">\v/</span>
+          <span class="down">_v_</span>
+        </span>
+      ))
+    }
   </div>
 </footer>
 
@@ -31,13 +48,19 @@ const year = new Date().getFullYear();
     padding-top: 1rem;
     padding-bottom: 1.25rem;
   }
-  /* Centred and clipped on both sides when the screen is narrower than the art. */
+  /* Full-width strip, centred and clipped on both sides when the screen is narrower than the art. */
   .scene-wrap {
+    position: relative;
+    font-size: 12px;
+    line-height: 1.25;
     display: flex;
     justify-content: center;
     overflow: hidden;
-    margin-top: 3rem;
+    margin-top: 0.5rem;
     user-select: none;
+  }
+  .scene-box {
+    flex-shrink: 0;
   }
   .scene {
     flex-shrink: 0;
@@ -47,8 +70,8 @@ const year = new Date().getFullYear();
     /* override the global code-block panel */
     background: transparent !important;
     overflow: visible;
-    font-size: 12px;
-    line-height: 1.25;
+    font: inherit;
+    font-family: var(--font-mono);
     color: var(--muted);
   }
   .scene :global(.mtn) {
@@ -68,6 +91,50 @@ const year = new Date().getFullYear();
   }
   .scene :global(.grass) {
     color: #5c7a45;
+  }
+  .bird {
+    position: absolute;
+    top: calc(var(--row) * 1.25em);
+    left: 0;
+    width: 3ch;
+    color: #b8b0a2;
+    white-space: pre;
+    animation: glide var(--dur) ease-in-out var(--delay) infinite alternate;
+  }
+  .bird span {
+    position: absolute;
+    inset: 0;
+  }
+  .bird .down {
+    opacity: 0;
+  }
+  .bird .up {
+    animation: flap var(--flap) steps(1) infinite;
+  }
+  .bird .down {
+    animation: flap var(--flap) steps(1) calc(var(--flap) / -2) infinite;
+  }
+  @keyframes glide {
+    to {
+      left: calc(100% - 3ch);
+    }
+  }
+  @keyframes flap {
+    0% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bird,
+    .bird span {
+      animation: none;
+    }
+    .bird {
+      left: 40%;
+    }
   }
   ul {
     display: flex;
