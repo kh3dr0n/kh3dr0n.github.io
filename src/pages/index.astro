@@ -96,18 +96,19 @@ const jsonLd = personJsonLd(Astro.site?.href);
       width: 0;
     }
   }
-  /* "_" cursor rides just ahead of the typed text, then disappears once typing ends.
+  /* "_" cursor rides just ahead of the typed text (solid while typing), then keeps
+     blinking at the end, in step with the ">" (2.2s = 2 blink cycles).
      Hidden by default, so it never shows when animations are off. */
   .cursor {
     color: var(--accent);
     opacity: 0;
-    animation: cursor 1.6s steps(1) both;
+    animation: caret 1.1s steps(1) 2.2s infinite backwards;
   }
-  @keyframes cursor {
+  @keyframes caret {
     0% {
       opacity: 1;
     }
-    100% {
+    50% {
       opacity: 0;
     }
   }
