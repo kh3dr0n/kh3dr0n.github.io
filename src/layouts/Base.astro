@@ -28,6 +28,7 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <meta name="theme-color" content="#161513" />
+    <link rel="alternate" type="application/rss+xml" title="marwen.dev" href={url('/rss.xml')} />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteName} />

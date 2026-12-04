@@ -1,0 +1,41 @@
+---
+import { url } from '../lib/url';
+
+interface Props {
+  tags: string[];
+  current?: string;
+}
+const { tags, current } = Astro.props;
+---
+<nav class="tags" aria-label="Filter by tag">
+  <a href={url('/blog/')} aria-current={current === undefined ? 'page' : undefined}>ALL</a>
+  {
+    tags.map((t) => (
+      <a href={url(`/blog/tags/${t}/`)} aria-current={current === t ? 'page' : undefined}>
+        {t}
+      </a>
+    ))
+  }
+</nav>
+
+<style>
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.6rem;
+    margin: 1rem 0 1.5rem;
+    font-size: 0.85rem;
+  }
+  a {
+    border: 1px solid var(--rule);
+    padding: 0.1rem 0.6rem;
+    text-decoration: none;
+    color: var(--muted);
+  }
+  a:hover,
+  a[aria-current='page'] {
+    color: var(--bg);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+</style>
