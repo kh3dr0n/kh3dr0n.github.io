@@ -22,7 +22,7 @@ const jsonLd = personJsonLd(Astro.site?.href);
 <Base title={`${site.name} — ${site.role}`} description={site.pitch}>
   <section class="hero">
     <div class="hero-text">
-      <h1><span class="prompt" aria-hidden="true">&gt; </span><span class="typed">Hi, I'm Marwen.</span></h1>
+      <h1><span class="prompt" aria-hidden="true">&gt; </span><span class="typed">Hi, I'm Marwen.</span><span class="cursor" aria-hidden="true">_</span></h1>
       <p class="role">{site.role} · Kotlin/JVM · backend at scale</p>
       <p class="pitch">{site.pitch}</p>
       <p class="links">
@@ -96,6 +96,21 @@ const jsonLd = personJsonLd(Astro.site?.href);
       width: 0;
     }
   }
+  /* "_" cursor rides just ahead of the typed text, then disappears once typing ends.
+     Hidden by default, so it never shows when animations are off. */
+  .cursor {
+    color: var(--accent);
+    opacity: 0;
+    animation: cursor 1.6s steps(1) both;
+  }
+  @keyframes cursor {
+    0% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
   @keyframes blink {
     50% {
       opacity: 0;
@@ -103,7 +118,8 @@ const jsonLd = personJsonLd(Astro.site?.href);
   }
   @media (prefers-reduced-motion: reduce) {
     .prompt,
-    .typed {
+    .typed,
+    .cursor {
       animation: none;
     }
   }
