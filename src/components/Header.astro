@@ -15,9 +15,9 @@ const isActive = (href: string) =>
 ---
 <header class="site-header">
   <div class="container bar">
-    <a class="brand" href={url('/')}>
+    <a class="brand" href={url("/")} aria-label="Marwen, home">
       <Avatar size="sm" />
-      <span>marwen.dev</span>
+      <span class="name">M<span class="gap">a</span>rw<span class="gap">e</span>n</span>
     </a>
     <nav aria-label="Main">
       <ul>
@@ -62,8 +62,33 @@ const isActive = (href: string) =>
     font-weight: 700;
     text-decoration: none;
   }
-  .brand:hover span {
+  .name {
+    font-size: 1.5rem;
+    letter-spacing: 0.02em;
+  }
+  /* Shows "Mrwn"; the missing letters slide in on hover/focus to spell "Marwen".
+     The link carries aria-label so screen readers read "Marwen". */
+  .gap {
+    display: inline-block;
+    max-width: 0;
+    overflow: hidden;
+    vertical-align: bottom;
+    opacity: 0;
+    transition: max-width 0.25s ease, opacity 0.25s ease;
+  }
+  .brand:hover .gap,
+  .brand:focus-visible .gap {
+    max-width: 1ch;
+    opacity: 1;
+  }
+  .brand:hover .name,
+  .brand:focus-visible .name {
     color: var(--accent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gap {
+      transition: none;
+    }
   }
   ul {
     display: flex;
