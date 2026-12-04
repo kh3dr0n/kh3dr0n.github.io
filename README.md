@@ -70,8 +70,8 @@ The download button on `/cv/` appears once `pdf` is set.
 ## Deploying to GitHub Pages
 
 1. In the repository go to Settings, Pages, Source: GitHub Actions.
-2. Under Settings, Secrets and variables, Actions, Variables, set:
-   - `BASE_PATH`: `/` for a user-site repo named `kh3dr0n.github.io`, or `/<repo>/` for a project repo.
+2. Nothing else is required: the workflow reads the base path and origin from `actions/configure-pages`. Optionally, under Settings, Secrets and variables, Actions, Variables, set overrides (for example for a custom domain):
+   - `BASE_PATH`: `/` or `/<repo>/`.
    - `SITE_URL`: the public origin, for example `https://kh3dr0n.github.io`.
 3. Push to `main`. The workflow (`.github/workflows/deploy.yml`) runs tests, builds, runs the checks and deploys. Pull requests run the same steps without deploying.
 

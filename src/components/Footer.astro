@@ -1,12 +1,14 @@
 ---
+import { site } from '../data/site';
+
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="container row">
     <span class="muted">&copy; {year} Marwen Kheder</span>
     <ul>
-      <li><a href="https://www.linkedin.com/in/khedermarwen" rel="me noopener">LinkedIn</a></li>
-      <li><a href="https://github.com/kh3dr0n" rel="me noopener">GitHub</a></li>
+      <li><a href={site.linkedin} rel="me noopener">LinkedIn</a></li>
+      <li><a href={site.github} rel="me noopener">GitHub</a></li>
     </ul>
   </div>
 </footer>

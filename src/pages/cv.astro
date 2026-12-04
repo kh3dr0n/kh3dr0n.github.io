@@ -3,8 +3,10 @@ import Base from '../layouts/Base.astro';
 import { loadCv } from '../lib/cv';
 import { inlineBold } from '../lib/inline';
 import { url } from '../lib/url';
+import { personJsonLd } from '../lib/seo';
 
 const cv = loadCv();
+const jsonLd = personJsonLd(Astro.site?.href);
 const range = (a: string, b: string) => (a === b ? a : `${a} – ${b}`);
 ---
 <Base title="CV" description={`${cv.name} — ${cv.title}, ${cv.location}. Curriculum vitae.`}>
@@ -99,7 +101,7 @@ const range = (a: string, b: string) => (a === b ? a : `${a} – ${b}`);
           </h3>
           <ul class="roles">
             <li>
-              <span>{v.description ?? ''}</span>
+              {v.description && <span>{v.description}</span>}
               <span class="meta">{range(v.start, v.end)}</span>
             </li>
           </ul>
@@ -124,6 +126,7 @@ const range = (a: string, b: string) => (a === b ? a : `${a} – ${b}`);
       <dd>{cv.hobbies.join(', ')}</dd>
     </dl>
   </section>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 </Base>
 
 <style>

@@ -5,27 +5,22 @@ import Avatar from '../components/Avatar.astro';
 import PostList from '../components/PostList.astro';
 import { site } from '../data/site';
 import { url } from '../lib/url';
+import { personJsonLd } from '../lib/seo';
 import { isPublished, sortByDateDesc, tutorialSlugOf } from '../lib/content';
 
 const posts = sortByDateDesc((await getCollection('blog')).filter(isPublished)).slice(0, 5);
 const chapters = await getCollection('chapters');
-const tutorials = (await getCollection('tutorials')).map((t) => {
-  const slug = tutorialSlugOf(t.id);
-  return { slug, title: t.data.title, count: chapters.filter((c) => tutorialSlugOf(c.id) === slug).length };
-});
+const tutorials = (await getCollection('tutorials'))
+  .map((t) => {
+    const slug = tutorialSlugOf(t.id);
+    return { slug, title: t.data.title, count: chapters.filter((c) => tutorialSlugOf(c.id) === slug).length };
+  })
+  .sort((a, b) => a.title.localeCompare(b.title));
 const tags = [...new Set(posts.flatMap((p) => p.data.tags.map((t) => t.toLowerCase())))].sort();
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: site.name,
-  jobTitle: site.role,
-  address: { '@type': 'PostalAddress', addressLocality: 'Munich' },
-  sameAs: [site.linkedin, site.github],
-  url: Astro.site?.href,
-};
+const jsonLd = personJsonLd(Astro.site?.href);
 ---
-<Base title="marwen.dev" description={site.pitch}>
+<Base title={`${site.name} — ${site.role}`} description={site.pitch}>
   <section class="hero">
     <div class="hero-text">
       <h1><span class="prompt" aria-hidden="true">&gt; </span>Hi, I'm Marwen.</h1>
