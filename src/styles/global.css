@@ -7,6 +7,7 @@
   --accent: #e08a5f;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --page: 72rem;
   --measure: 72ch;
   color-scheme: dark;
 }
@@ -35,9 +36,9 @@ body {
 
 .container {
   width: 100%;
-  max-width: var(--measure);
+  max-width: var(--page);
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
 }
 
 main {
@@ -79,7 +80,9 @@ h3 {
 }
 
 /* ASCII-style section heading: uppercase TITLE followed by a ===== rule */
+h2.ascii-heading,
 .ascii-heading {
+  display: table;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -88,7 +91,9 @@ h3 {
   display: block;
   overflow: hidden;
   white-space: nowrap;
-  color: var(--muted);
+  width: 0;
+  min-width: 100%;
+  color: var(--rule);
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1;
@@ -97,6 +102,7 @@ h3 {
 
 /* Long-form article text uses the system sans */
 .prose {
+  max-width: var(--measure);
   font-family: var(--font-sans);
   font-size: 1.05rem;
   line-height: 1.7;
@@ -117,8 +123,8 @@ pre {
 }
 pre {
   background: var(--bg-elev) !important;
-  border: 1px solid var(--rule);
-  padding: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 4px;
   overflow-x: auto;
 }
 :not(pre) > code {
@@ -159,7 +165,6 @@ svg {
   top: 0;
   padding: 0.25rem 0.75rem;
   background: var(--bg-elev);
-  border: 1px solid var(--accent);
   transform: translateY(-120%);
 }
 .skip-link:focus {
