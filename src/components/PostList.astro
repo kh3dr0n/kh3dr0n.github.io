@@ -1,0 +1,53 @@
+---
+import { url } from '../lib/url';
+import { readingTime } from '../lib/content';
+
+interface Props {
+  posts: { id: string; body?: string; data: { title: string; description: string; date: Date } }[];
+}
+const { posts } = Astro.props;
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+---
+<ul class="posts">
+  {
+    posts.map((p) => (
+      <li>
+        <a class="title" href={url(`/blog/${p.id}/`)}>
+          <span class="marker" aria-hidden="true">▸ </span>{p.data.title}
+        </a>
+        <span class="meta">
+          <time datetime={fmt(p.data.date)}>{fmt(p.data.date)}</time> · {readingTime(p.body ?? '')} min
+        </span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .posts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.1rem 1rem;
+    padding: 0.35rem 0;
+  }
+  .title {
+    text-decoration: none;
+  }
+  .title:hover {
+    text-decoration: underline;
+  }
+  .marker {
+    color: var(--muted);
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+</style>

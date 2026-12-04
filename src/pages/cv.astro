@@ -1,0 +1,267 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadCv } from '../lib/cv';
+import { inlineBold } from '../lib/inline';
+import { url } from '../lib/url';
+import { personJsonLd } from '../lib/seo';
+
+const cv = loadCv();
+const jsonLd = personJsonLd(Astro.site?.href);
+const range = (a: string, b: string) => (a === b ? a : `${a} – ${b}`);
+---
+<Base title="CV" description={`${cv.name} — ${cv.title}, ${cv.location}. Curriculum vitae.`}>
+  <header class="cv-head">
+    <h1>{cv.name}</h1>
+    <p class="title">{cv.title}</p>
+    <p class="meta">{cv.location}</p>
+    <p class="links">
+      <a href={cv.links.linkedin} rel="me noopener">LinkedIn</a>
+      <a href={cv.links.github} rel="me noopener">GitHub</a>
+      {cv.pdf && <a class="btn no-print" href={url(cv.pdf)} download>[ Download PDF ]</a>}
+    </p>
+  </header>
+
+  <section>
+    <h2 class="ascii-heading">Summary</h2>
+    <p set:html={inlineBold(cv.summary)} />
+  </section>
+
+  <section>
+    <h2 class="ascii-heading">Skills</h2>
+    <dl class="skills">
+      {
+        cv.skills.map((s) => (
+          <>
+            <dt>{s.label}</dt>
+            <dd>{s.items.join(', ')}</dd>
+          </>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section>
+    <h2 class="ascii-heading">Experience</h2>
+    {
+      cv.experience.map((e) => (
+        <article class="entry">
+          <h3 class="entry-head">
+            <span>{e.company}</span>
+            <span class="meta"> — {e.location}</span>
+          </h3>
+          <ul class="roles">
+            {e.roles.map((r) => (
+              <li>
+                <span>{r.title}</span>
+                <span class="meta">{range(r.start, r.end)}</span>
+              </li>
+            ))}
+          </ul>
+          {e.summary && <p class="entry-summary" set:html={inlineBold(e.summary)} />}
+          {e.bullets.length > 0 && (
+            <ul class="bullets">
+              {e.bullets.map((b) => (
+                <li set:html={inlineBold(b)} />
+              ))}
+            </ul>
+          )}
+        </article>
+      ))
+    }
+  </section>
+
+  <section>
+    <h2 class="ascii-heading">Education</h2>
+    {
+      cv.education.map((e) => (
+        <article class="entry">
+          <h3 class="entry-head">
+            <span>{e.school}</span>
+            <span class="meta"> — {e.location}</span>
+          </h3>
+          <ul class="roles">
+            <li>
+              <span>{e.degree}</span>
+              <span class="meta">{range(e.start, e.end)}</span>
+            </li>
+          </ul>
+        </article>
+      ))
+    }
+  </section>
+
+  <section>
+    <h2 class="ascii-heading">Volunteering</h2>
+    {
+      cv.volunteering.map((v) => (
+        <article class="entry">
+          <h3 class="entry-head">
+            <span>{v.org}</span>
+            <span class="meta"> — {v.location}</span>
+          </h3>
+          <ul class="roles">
+            <li>
+              {v.description && <span>{v.description}</span>}
+              <span class="meta">{range(v.start, v.end)}</span>
+            </li>
+          </ul>
+          {v.items && (
+            <ul class="bullets">
+              {v.items.map((i) => (
+                <li>{i}</li>
+              ))}
+            </ul>
+          )}
+        </article>
+      ))
+    }
+  </section>
+
+  <section>
+    <h2 class="ascii-heading">Other</h2>
+    <dl class="skills">
+      <dt>Languages</dt>
+      <dd>{cv.languages.join(', ')}</dd>
+      <dt>Hobbies</dt>
+      <dd>{cv.hobbies.join(', ')}</dd>
+    </dl>
+  </section>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</Base>
+
+<style>
+  .cv-head h1 {
+    margin-top: 0;
+    margin-bottom: 0.25rem;
+  }
+  .cv-head p {
+    margin: 0.15rem 0;
+  }
+  .title {
+    color: var(--accent);
+  }
+  .meta {
+    color: var(--muted);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin-top: 0.5rem !important;
+  }
+  .btn {
+    text-decoration: none;
+    border: 1px solid var(--accent);
+    padding: 0 0.6rem;
+  }
+  .skills {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.35rem 1.25rem;
+    margin: 0;
+  }
+  .skills dt {
+    color: var(--muted);
+  }
+  .skills dd {
+    margin: 0;
+  }
+  .entry {
+    margin-bottom: 1.5rem;
+    break-inside: avoid-page;
+  }
+  .entry-head {
+    margin: 0 0 0.25rem;
+  }
+  .entry-head .meta {
+    font-weight: 400;
+  }
+  .roles {
+    list-style: none;
+    margin: 0 0 0.5rem;
+    padding: 0;
+  }
+  .roles li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .entry-summary {
+    margin: 0.25rem 0 0.5rem;
+  }
+  .bullets {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+  .bullets li {
+    margin: 0.2rem 0;
+  }
+  .bullets li::marker {
+    color: var(--accent);
+  }
+  .bullets :global(strong) {
+    color: var(--fg);
+  }
+  @media (max-width: 560px) {
+    .skills {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .skills dd {
+      margin-bottom: 0.5rem;
+    }
+  }
+  @media print {
+    :global(body) {
+      background: #fff !important;
+      color: #000 !important;
+      font-size: 10pt;
+      line-height: 1.4;
+      display: block;
+      min-height: 0;
+    }
+    :global(body > header),
+    :global(body > footer),
+    :global(body nav),
+    .no-print {
+      display: none !important;
+    }
+    :global(main) {
+      padding: 0;
+    }
+    :global(.container) {
+      max-width: none;
+      padding: 0;
+    }
+    :global(h1),
+    :global(h2),
+    :global(h3),
+    .title,
+    .meta,
+    .skills dt,
+    a {
+      color: #000 !important;
+    }
+    .meta,
+    .skills dt {
+      color: #444 !important;
+    }
+    :global(.ascii-heading)::after {
+      color: #888;
+    }
+    :global(h2) {
+      margin: 1rem 0 0.5rem;
+      break-after: avoid;
+    }
+    .entry {
+      margin-bottom: 0.8rem;
+    }
+    .bullets li::marker {
+      color: #000;
+    }
+    a {
+      text-decoration: none;
+    }
+  }
+</style>

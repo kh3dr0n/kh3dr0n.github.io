@@ -1,0 +1,84 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import ChapterSidebar from '../../../components/ChapterSidebar.astro';
+import PrevNext from '../../../components/PrevNext.astro';
+import { chapterSlugOf, neighbors, sortChapters, tutorialSlugOf } from '../../../lib/content';
+import { url } from '../../../lib/url';
+
+export async function getStaticPaths() {
+  const tutorials = await getCollection('tutorials');
+  const chapters = await getCollection('chapters');
+  return tutorials.flatMap((t) => {
+    const slug = tutorialSlugOf(t.id);
+    const sorted = sortChapters(chapters.filter((c) => tutorialSlugOf(c.id) === slug));
+    return sorted.map((chapter, i) => ({
+      params: { tutorial: slug, chapter: chapterSlugOf(chapter.id) },
+      props: {
+        tutorial: t,
+        chapter,
+        index: i,
+        list: sorted.map((c) => ({ slug: chapterSlugOf(c.id), title: c.data.title })),
+      },
+    }));
+  });
+}
+const { tutorial, chapter, index, list } = Astro.props;
+const tSlug = tutorialSlugOf(tutorial.id);
+const landing = url(`/tutorials/${tSlug}/`);
+const { prev, next } = neighbors(list, index);
+const link = (c: { slug: string; title: string }) => ({
+  href: url(`/tutorials/${tSlug}/${c.slug}/`),
+  label: c.title,
+});
+const prevLink = prev ? link(prev) : { href: landing, label: tutorial.data.title };
+const nextLink = next ? link(next) : { href: landing, label: `Back to ${tutorial.data.title}` };
+const { Content } = await render(chapter);
+---
+<Base title={`${chapter.data.title} · ${tutorial.data.title}`} description={tutorial.data.description}>
+  <div class="layout">
+    <aside>
+      <ChapterSidebar
+        tutorialSlug={tSlug}
+        tutorialTitle={tutorial.data.title}
+        chapters={list}
+        currentSlug={list[index].slug}
+      />
+    </aside>
+    <article>
+      <p class="meta">Chapter {index + 1} of {list.length}</p>
+      <h1>{chapter.data.title}</h1>
+      <div class="prose">
+        <Content />
+      </div>
+      <PrevNext prev={prevLink} next={nextLink} />
+    </article>
+  </div>
+</Base>
+
+<style>
+  .meta {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin: 0 0 0.5rem;
+  }
+  aside {
+    margin-bottom: 1.5rem;
+  }
+  @media (min-width: 769px) {
+    .layout {
+      display: grid;
+      grid-template-columns: 14rem minmax(0, 1fr);
+      gap: 2rem;
+      width: min(60rem, calc(100vw - 2.5rem));
+      margin-left: 50%;
+      transform: translateX(-50%);
+    }
+    aside {
+      margin: 0;
+      position: sticky;
+      top: 1rem;
+      align-self: start;
+    }
+  }
+</style>

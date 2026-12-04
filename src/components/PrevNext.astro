@@ -1,0 +1,39 @@
+---
+interface Props {
+  prev: { href: string; label: string };
+  next: { href: string; label: string };
+}
+const { prev, next } = Astro.props;
+---
+<nav class="prevnext" aria-label="Chapter navigation">
+  <a class="prev" href={prev.href} rel="prev"><span class="dir">← Previous</span><span>{prev.label}</span></a>
+  <a class="next" href={next.href} rel="next"><span class="dir">Next →</span><span>{next.label}</span></a>
+</nav>
+
+<style>
+  .prevnext {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--rule);
+  }
+  a {
+    display: flex;
+    flex-direction: column;
+    max-width: 48%;
+    text-decoration: none;
+  }
+  a:hover span:last-child {
+    text-decoration: underline;
+  }
+  .next {
+    text-align: right;
+    margin-left: auto;
+  }
+  .dir {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+</style>

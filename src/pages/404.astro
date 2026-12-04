@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+---
+<Base title="404" description="Page not found." noindex>
+  <section>
+    <h1><span class="prompt" aria-hidden="true">&gt; </span>404: page not found</h1>
+    <p>Nothing lives at this address.</p>
+    <p><a href={url('/')}>cd ~</a></p>
+  </section>
+</Base>
+<style>
+  .prompt {
+    color: var(--accent);
+  }
+</style>

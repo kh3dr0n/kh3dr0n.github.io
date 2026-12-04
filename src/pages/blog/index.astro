@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import TagFilter from '../../components/TagFilter.astro';
+import { isPublished, sortByDateDesc } from '../../lib/content';
+
+const posts = sortByDateDesc((await getCollection('blog')).filter(isPublished));
+const tags = [...new Set(posts.flatMap((p) => p.data.tags.map((t) => t.toLowerCase())))].sort();
+---
+<Base title="Blog" description="Writing on backend engineering, reliability and tools.">
+  <h1 class="ascii-heading">Blog</h1>
+  <TagFilter tags={tags} />
+  <PostList posts={posts} />
+</Base>

@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import PostList from '../../../components/PostList.astro';
+import TagFilter from '../../../components/TagFilter.astro';
+import { isPublished, sortByDateDesc } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const posts = sortByDateDesc((await getCollection('blog')).filter(isPublished));
+  const tags = [...new Set(posts.flatMap((p) => p.data.tags.map((t) => t.toLowerCase())))].sort();
+  return tags.map((tag) => ({
+    params: { tag },
+    props: {
+      tag,
+      tags,
+      posts: posts.filter((p) => p.data.tags.some((t) => t.toLowerCase() === tag)),
+    },
+  }));
+}
+const { tag, tags, posts } = Astro.props;
+---
+<Base title={`Posts tagged ${tag}`} description={`Blog posts tagged ${tag}.`}>
+  <h1 class="ascii-heading">Blog: {tag}</h1>
+  <TagFilter tags={tags} current={tag} />
+  <PostList posts={posts} />
+</Base>

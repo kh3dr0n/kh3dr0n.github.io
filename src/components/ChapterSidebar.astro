@@ -1,0 +1,96 @@
+---
+import { url } from '../lib/url';
+
+interface Props {
+  tutorialSlug: string;
+  tutorialTitle: string;
+  chapters: { slug: string; title: string }[];
+  currentSlug: string;
+}
+const { tutorialSlug, tutorialTitle, chapters, currentSlug } = Astro.props;
+const idx = chapters.findIndex((c) => c.slug === currentSlug);
+---
+<nav class="sidebar" aria-label="Tutorial chapters">
+  <div class="desktop">
+    <a class="tt" href={url(`/tutorials/${tutorialSlug}/`)}>{tutorialTitle}</a>
+    <ol>
+      {
+        chapters.map((c) => (
+          <li>
+            <a href={url(`/tutorials/${tutorialSlug}/${c.slug}/`)} aria-current={c.slug === currentSlug ? 'page' : undefined}>
+              {c.title}
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+  <details class="mobile">
+    <summary>Chapters ({idx + 1}/{chapters.length})</summary>
+    <a class="tt" href={url(`/tutorials/${tutorialSlug}/`)}>{tutorialTitle}</a>
+    <ol>
+      {
+        chapters.map((c) => (
+          <li>
+            <a href={url(`/tutorials/${tutorialSlug}/${c.slug}/`)} aria-current={c.slug === currentSlug ? 'page' : undefined}>
+              {c.title}
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </details>
+</nav>
+
+<style>
+  .sidebar {
+    font-size: 0.85rem;
+  }
+  details.mobile {
+    border: 1px solid var(--rule);
+    padding: 0.5rem 0.75rem;
+  }
+  summary {
+    cursor: pointer;
+    color: var(--muted);
+  }
+  .tt {
+    display: block;
+    margin: 0.5rem 0;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  ol {
+    margin: 0;
+    padding-left: 1.6rem;
+  }
+  li {
+    padding: 0.15rem 0;
+  }
+  a {
+    color: var(--fg);
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  a[aria-current='page'] {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  a[aria-current='page']::before {
+    content: '▸ ';
+    margin-left: -1.1rem;
+  }
+  .desktop {
+    display: none;
+  }
+  @media (min-width: 769px) {
+    .desktop {
+      display: block;
+    }
+    .mobile {
+      display: none;
+    }
+  }
+</style>

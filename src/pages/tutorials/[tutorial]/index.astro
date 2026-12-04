@@ -1,0 +1,76 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { chapterSlugOf, sortChapters, tutorialSlugOf } from '../../../lib/content';
+import { url } from '../../../lib/url';
+
+export async function getStaticPaths() {
+  const tutorials = await getCollection('tutorials');
+  const chapters = await getCollection('chapters');
+  return tutorials.map((t) => {
+    const slug = tutorialSlugOf(t.id);
+    const mine = sortChapters(chapters.filter((c) => tutorialSlugOf(c.id) === slug));
+    return { params: { tutorial: slug }, props: { tutorial: t, chapters: mine } };
+  });
+}
+const { tutorial, chapters } = Astro.props;
+const slug = tutorialSlugOf(tutorial.id);
+const { title, description, level, tags } = tutorial.data;
+---
+<Base title={title} description={description}>
+  <h1 class="ascii-heading">{title}</h1>
+  <p>{description}</p>
+  <p class="meta">
+    {level && <span>{level}</span>}
+    {
+      tags.map((t) => (
+        <>
+          {' '}
+          <span>#{t.toLowerCase()}</span>
+        </>
+      ))
+    }
+  </p>
+  {
+    chapters.length === 0 ? (
+      <p class="meta">Coming soon</p>
+    ) : (
+      <>
+        <ol class="chapters">
+          {chapters.map((c) => (
+            <li>
+              <a href={url(`/tutorials/${slug}/${chapterSlugOf(c.id)}/`)}>{c.data.title}</a>
+            </li>
+          ))}
+        </ol>
+        <p>
+          <a class="start" href={url(`/tutorials/${slug}/${chapterSlugOf(chapters[0].id)}/`)}>Start →</a>
+        </p>
+      </>
+    )
+  }
+</Base>
+
+<style>
+  .meta {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .chapters {
+    padding-left: 2rem;
+  }
+  li {
+    padding: 0.2rem 0;
+  }
+  .start {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--accent);
+    text-decoration: none;
+  }
+  .start:hover {
+    background: var(--accent);
+    color: var(--bg);
+  }
+</style>
