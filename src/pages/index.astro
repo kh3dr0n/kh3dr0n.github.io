@@ -22,7 +22,7 @@ const jsonLd = personJsonLd(Astro.site?.href);
 <Base title={`${site.name} — ${site.role}`} description={site.pitch}>
   <section class="hero">
     <div class="hero-text">
-      <h1><span class="prompt" aria-hidden="true">&gt; </span>Hi, I'm Marwen.</h1>
+      <h1><span class="prompt" aria-hidden="true">&gt; </span><span class="typed">Hi, I'm Marwen.</span></h1>
       <p class="role">{site.role} · Kotlin/JVM · backend at scale</p>
       <p class="pitch">{site.pitch}</p>
       <p class="links">
@@ -81,13 +81,29 @@ const jsonLd = personJsonLd(Astro.site?.href);
     color: var(--accent);
     animation: blink 1.1s steps(1) infinite;
   }
+  /* Typewriter on load: 15 characters revealed one at a time (monospace, so 1ch = 1 char).
+     The final state is the element's normal width, so without animations the text is simply shown. */
+  .typed {
+    display: inline-block;
+    width: 15ch;
+    overflow: hidden;
+    white-space: nowrap;
+    vertical-align: bottom;
+    animation: type 1.2s steps(15) 0.3s both;
+  }
+  @keyframes type {
+    from {
+      width: 0;
+    }
+  }
   @keyframes blink {
     50% {
       opacity: 0;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .prompt {
+    .prompt,
+    .typed {
       animation: none;
     }
   }
