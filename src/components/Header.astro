@@ -1,5 +1,4 @@
 ---
-import Avatar from './Avatar.astro';
 import { url } from '../lib/url';
 
 const links = [
@@ -15,10 +14,6 @@ const isActive = (href: string) =>
 ---
 <header class="site-header">
   <div class="container bar">
-    <a class="brand" href={url("/")} aria-label="Marwen, home">
-      <Avatar size="sm" />
-      <span class="name">M<span class="gap">a</span>rw<span class="gap">e</span>n</span>
-    </a>
     <nav aria-label="Main">
       <ul>
         {
@@ -43,75 +38,9 @@ const isActive = (href: string) =>
 </header>
 
 <style>
-  .site-header {
-  }
   .bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem 1.5rem;
-    padding-top: 0.9rem;
-    padding-bottom: 0.9rem;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 0.9rem;
-    color: var(--fg);
-    font-weight: 700;
-    text-decoration: none;
-  }
-  /* Capital M's height matches the 69px header avatar (JetBrains Mono cap height ~0.73em). */
-  .name {
-    font-size: 5.9rem;
-    line-height: 0.75;
-    letter-spacing: 0.02em;
-  }
-  .brand {
-    align-items: flex-end;
-  }
-  /* Avatar hops on hover/focus, in hard steps to keep the pixel-art feel. */
-  .brand :global(.avatar) {
-    transform-origin: bottom center;
-  }
-  .brand:hover :global(.avatar),
-  .brand:focus-visible :global(.avatar) {
-    animation: hop 0.6s steps(1) infinite;
-  }
-  @keyframes hop {
-    0% { transform: translateY(0); }
-    25% { transform: translateY(-6px); }
-    50% { transform: translateY(-9px) rotate(-4deg); }
-    75% { transform: translateY(-6px); }
-  }
-  /* Shows "Mrwn"; the missing letters slide in on hover/focus to spell "Marwen".
-     The link carries aria-label so screen readers read "Marwen". */
-  .gap {
-    display: inline-block;
-    max-width: 0;
-    overflow: hidden;
-    vertical-align: bottom;
-    opacity: 0;
-    transition: max-width 0.25s ease, opacity 0.25s ease;
-  }
-  .brand:hover .gap,
-  .brand:focus-visible .gap {
-    max-width: 1ch;
-    opacity: 1;
-  }
-  .brand:hover .name,
-  .brand:focus-visible .name {
-    color: var(--accent);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .gap {
-      transition: none;
-    }
-    .brand:hover :global(.avatar),
-    .brand:focus-visible :global(.avatar) {
-      animation: none;
-    }
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
   }
   ul {
     display: flex;
@@ -138,19 +67,7 @@ const isActive = (href: string) =>
     color: var(--accent);
     font-weight: 700;
   }
-  /* On phones: avatar at 2x (46px) and the name scaled to match, so "Marwen" still fits on hover. */
   @media (max-width: 480px) {
-    .brand :global(.avatar) {
-      width: 20px;
-      height: 46px;
-    }
-    .name {
-      font-size: 3.9rem;
-    }
-    .bar {
-      flex-direction: column;
-      align-items: flex-start;
-    }
     ul {
       gap: 0.5rem 1.25rem;
     }
