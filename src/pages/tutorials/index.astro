@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { tutorialSlugOf } from '../../lib/content';
+import { url } from '../../lib/url';
+
+const chapters = await getCollection('chapters');
+const tutorials = (await getCollection('tutorials'))
+  .map((t) => {
+    const slug = tutorialSlugOf(t.id);
+    return { slug, ...t.data, count: chapters.filter((c) => tutorialSlugOf(c.id) === slug).length };
+  })
+  .sort((a, b) => a.title.localeCompare(b.title));
+---
+<Base title="Tutorials" description="Guided, chapter-by-chapter tutorials.">
+  <h1 class="ascii-heading">Tutorials</h1>
+  {tutorials.length === 0 && <p class="muted">Nothing here yet.</p>}
+  <ul class="list">
+    {
+      tutorials.map((t) => (
+        <li>
+          <a class="title" href={url(`/tutorials/${t.slug}/`)}>
+            <span class="marker" aria-hidden="true">▸ </span>{t.title}
+          </a>
+          <p>{t.description}</p>
+          <p class="meta">
+            {t.level && <>{t.level} · </>}
+            {t.count > 0 ? `${t.count} ${t.count === 1 ? 'chapter' : 'chapters'}` : 'coming soon'}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
+
+<style>
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    padding: 0.6rem 0;
+  }
+  p {
+    margin: 0.15rem 0;
+  }
+  .title {
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .title:hover {
+    text-decoration: underline;
+  }
+  .marker,
+  .meta,
+  .muted {
+    color: var(--muted);
+  }
+  .meta {
+    font-size: 0.85rem;
+  }
+</style>
