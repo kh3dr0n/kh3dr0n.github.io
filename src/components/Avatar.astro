@@ -8,7 +8,7 @@ interface Props {
 
 const { size = 'sm', alt = 'Pixel-art portrait of Marwen Kheder' } = Astro.props;
 // Source grid is 22x36 cells; render at an integer multiple to keep pixels crisp.
-const scale = size === 'lg' ? 6 : 1;
+const scale = size === 'lg' ? 6 : 2;
 const width = 22 * scale;
 const height = 36 * scale;
 ---

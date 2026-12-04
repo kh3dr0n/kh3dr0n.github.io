@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Avatar from '../components/Avatar.astro';
 import PostList from '../components/PostList.astro';
 import { site } from '../data/site';
 import { url } from '../lib/url';
@@ -32,7 +31,6 @@ const jsonLd = personJsonLd(Astro.site?.href);
         <a href={site.github} rel="me noopener">GitHub</a>
       </p>
     </div>
-    <div class="hero-avatar"><Avatar size="lg" /></div>
   </section>
 
   <div class="columns">
@@ -102,9 +100,6 @@ const jsonLd = personJsonLd(Astro.site?.href);
     background: var(--accent);
     color: var(--bg);
   }
-  .hero-avatar {
-    flex-shrink: 0;
-  }
   .tag-links {
     display: flex;
     flex-wrap: wrap;
@@ -138,11 +133,6 @@ const jsonLd = personJsonLd(Astro.site?.href);
       display: grid;
       grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
       gap: 4rem;
-    }
-  }
-  @media (max-width: 560px) {
-    .hero {
-      flex-direction: column-reverse;
     }
   }
 </style>
