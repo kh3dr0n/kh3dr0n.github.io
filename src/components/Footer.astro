@@ -1,9 +1,14 @@
 ---
 import { site } from '../data/site';
+// Hand-tuned ASCII landscape, pre-wrapped in colour <span>s (decorative only).
+import scene from '../data/scene.html.txt?raw';
 
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
+  <div class="scene-wrap" aria-hidden="true">
+    <pre class="scene" set:html={scene} />
+  </div>
   <div class="container row">
     <span class="muted">&copy; {year} Marwen Kheder</span>
     <ul>
@@ -25,6 +30,44 @@ const year = new Date().getFullYear();
     gap: 0.5rem 1.5rem;
     padding-top: 1rem;
     padding-bottom: 1.25rem;
+  }
+  /* Centred and clipped on both sides when the screen is narrower than the art. */
+  .scene-wrap {
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    margin-top: 3rem;
+    user-select: none;
+  }
+  .scene {
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    /* override the global code-block panel */
+    background: transparent !important;
+    overflow: visible;
+    font-size: 12px;
+    line-height: 1.25;
+    color: var(--muted);
+  }
+  .scene :global(.mtn) {
+    color: #6d675e;
+  }
+  .scene :global(.star) {
+    color: #8a8478;
+  }
+  .scene :global(.sun) {
+    color: var(--accent);
+  }
+  .scene :global(.tree) {
+    color: #6f8f55;
+  }
+  .scene :global(.ground) {
+    color: #4f6b7a;
+  }
+  .scene :global(.grass) {
+    color: #5c7a45;
   }
   ul {
     display: flex;
