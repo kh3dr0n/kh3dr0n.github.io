@@ -1,0 +1,31 @@
+---
+import avatarUrl from '../assets/avatar.svg?url';
+
+interface Props {
+  size?: 'sm' | 'lg';
+  alt?: string;
+}
+
+const { size = 'sm', alt = 'Pixel-art portrait of Marwen Kheder' } = Astro.props;
+// Source grid is 22x36 cells; render at an integer multiple to keep pixels crisp.
+const scale = size === 'lg' ? 6 : 1;
+const width = 22 * scale;
+const height = 36 * scale;
+---
+<img
+  class:list={['avatar', `avatar--${size}`]}
+  src={avatarUrl}
+  width={width}
+  height={height}
+  alt={size === 'sm' ? '' : alt}
+  aria-hidden={size === 'sm' ? 'true' : undefined}
+  decoding="async"
+/>
+
+<style>
+  .avatar {
+    display: block;
+    image-rendering: pixelated;
+    flex-shrink: 0;
+  }
+</style>
