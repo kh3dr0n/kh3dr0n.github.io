@@ -7,6 +7,6 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [sitemap()],
   markdown: {
-    shikiConfig: { theme: 'vitesse-dark' },
+    shikiConfig: { theme: 'github-dark-default' },
   },
 });
