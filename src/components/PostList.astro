@@ -4,11 +4,13 @@ import { readingTime } from '../lib/content';
 
 interface Props {
   posts: { id: string; body?: string; data: { title: string; description: string; date: Date } }[];
+  /** Put the date line under the title instead of beside it. */
+  stacked?: boolean;
 }
-const { posts } = Astro.props;
+const { posts, stacked = false } = Astro.props;
 const fmt = (d: Date) => d.toISOString().slice(0, 10);
 ---
-<ul class="posts">
+<ul class:list={['posts', { stacked }]}>
   {
     posts.map((p) => (
       <li>
@@ -35,6 +37,9 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
     justify-content: space-between;
     gap: 0.1rem 1rem;
     padding: 0.35rem 0;
+  }
+  .stacked li {
+    flex-direction: column;
   }
   .title {
     text-decoration: none;
