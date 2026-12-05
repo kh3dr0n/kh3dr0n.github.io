@@ -16,7 +16,7 @@ const idx = chapters.findIndex((c) => c.slug === currentSlug);
     <ol>
       {
         chapters.map((c) => (
-          <li>
+          <li class:list={[{ current: c.slug === currentSlug }]}>
             <a href={url(`/tutorials/${tutorialSlug}/${c.slug}/`)} aria-current={c.slug === currentSlug ? 'page' : undefined}>
               {c.title}
             </a>
@@ -31,7 +31,7 @@ const idx = chapters.findIndex((c) => c.slug === currentSlug);
     <ol>
       {
         chapters.map((c) => (
-          <li>
+          <li class:list={[{ current: c.slug === currentSlug }]}>
             <a href={url(`/tutorials/${tutorialSlug}/${c.slug}/`)} aria-current={c.slug === currentSlug ? 'page' : undefined}>
               {c.title}
             </a>
@@ -62,10 +62,22 @@ const idx = chapters.findIndex((c) => c.slug === currentSlug);
   }
   ol {
     margin: 0;
-    padding-left: 1.6rem;
+    padding-left: 2.6rem;
   }
   li {
+    position: relative;
     padding: 0.15rem 0;
+  }
+  li.current::marker {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  /* The arrow sits left of the number, in the list's padding. */
+  li.current::before {
+    content: '▸';
+    position: absolute;
+    left: -2.6rem;
+    color: var(--accent);
   }
   a {
     color: var(--fg);
@@ -77,10 +89,6 @@ const idx = chapters.findIndex((c) => c.slug === currentSlug);
   a[aria-current='page'] {
     color: var(--accent);
     font-weight: 700;
-  }
-  a[aria-current='page']::before {
-    content: '▸ ';
-    margin-left: -1.1rem;
   }
   .desktop {
     display: none;
