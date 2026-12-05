@@ -6,7 +6,7 @@ tags: [homelab, side-project, ai]
 draft: false
 ---
 
-Searching for a new series in Stremio with the TV remote is annoying. You move a cursor letter by letter across an on-screen keyboard, fix the typo you made three letters ago, and then scroll through results trying to find the one you actually meant. My phone has a real keyboard and is always in my hand anyway.
+I struggle with searching for new series in Stremio using the TV remote: typing letter by letter on an on-screen keyboard, then scrolling through results to find the right one.
 
 I also have a homelab, which means I can run anything I want locally. So instead of accepting the remote, I decided to make my life easier: a small tool I can use from my phone or laptop that opens a show or a movie on the TV in one tap. I built it with Claude, and it's called [Stremio Remote](https://github.com/kh3dr0n/stremio-remote).
 
