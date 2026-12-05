@@ -6,11 +6,11 @@ tags: [learning, ai]
 draft: false
 ---
 
-I enjoy understanding what's under the hood. It's the old way of learning how things work, and in my opinion you build better solutions when you know how your tools work underneath.
+I enjoy understanding what's under the hood. It's the old way of learning, and in my opinion you build better solutions when you know how your tools work.
 
 Besides reading about how something works, I like to build a toy version of it. And with AI, that has become much easier.
 
-What I do now is simple. In Claude Desktop (not Claude Code), I give it a prompt like this one:
+My routine is simple. In Claude Desktop (not Claude Code), I give it a prompt like this one:
 
 ```text
 I want to learn how databases like NRDB
