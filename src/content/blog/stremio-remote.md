@@ -8,7 +8,7 @@ draft: false
 
 I struggle with searching for new series in Stremio using the TV remote: typing letter by letter on an on-screen keyboard, then scrolling through results to find the right one.
 
-I also have a homelab, which means I can run anything I want locally. So instead of accepting the remote, I decided to make my life easier: a small tool I can use from my phone or laptop that opens a show or a movie on the TV in one tap. I built it with Claude, and it's called [Stremio Remote](https://github.com/kh3dr0n/stremio-remote).
+I also have a homelab where I can run anything I want locally, so I decided to make my life easier with a small tool that opens a show or a movie on the TV in one tap from my phone or laptop. I built it with Claude, and it's called [Stremio Remote](https://github.com/kh3dr0n/stremio-remote).
 
 ## What it does
 
@@ -31,18 +31,18 @@ There's no app to install. You can add the page to your phone's home screen and 
  the title
 ```
 
-The service is a small Python app (FastAPI) running in Docker on the homelab. It has two jobs.
+The service is a small Python app (FastAPI) running in Docker on the homelab.
 
-**Search.** It asks [Cinemeta](https://v3-cinemeta.strem.io), Stremio's own catalog, for series and movies matching what you typed, and mixes the two lists so the best match of each kind is near the top. Because it's Stremio's catalog, every result has the same IMDb ID Stremio uses, and no account or API key is needed.
+For search, it asks [Cinemeta](https://v3-cinemeta.strem.io), Stremio's own catalog, for series and movies matching what you typed, and mixes the two lists so the best match of each kind is near the top. Because it's Stremio's catalog, every result has the same IMDb ID Stremio uses, and no account or API key is needed.
 
-**Open.** The Fire TV is an Android device, and Android devices can be controlled over the network with ADB (Android Debug Bridge) once developer mode is on. When you tap a result, the server wakes the screen and sends Stremio a deep link to that title:
+To open a title, it uses the fact that the Fire TV is an Android device, and Android devices can be controlled over the network with ADB (Android Debug Bridge) once developer mode is on. When you tap a result, the server wakes the screen and sends Stremio a deep link to that title:
 
 ```sh
 adb shell am start -a android.intent.action.VIEW \
   -d "stremio:///detail/series/tt0903747"
 ```
 
-That's the whole trick. Stremio already knows how to handle `stremio://` links; the service only needs to deliver one to the TV.
+Stremio already knows how to handle `stremio://` links, so the service only has to deliver one to the TV.
 
 The first time it connects, the TV asks you to allow debugging from the server. You accept once, and the key is kept in a Docker volume so it won't ask again.
 
@@ -58,4 +58,4 @@ curl -X POST http://<server-ip>:8080/api/open \
 
 It runs anywhere Docker does, including a Raspberry Pi. You need a Fire TV (or another Android TV) with Stremio installed and ADB debugging turned on. The setup steps, the Docker Compose file and the API are in the README:
 
-**[github.com/kh3dr0n/stremio-remote](https://github.com/kh3dr0n/stremio-remote)**
+[github.com/kh3dr0n/stremio-remote](https://github.com/kh3dr0n/stremio-remote)
