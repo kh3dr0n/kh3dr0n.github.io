@@ -107,6 +107,12 @@ h2.ascii-heading,
   font-size: 1.05rem;
   line-height: 1.7;
 }
+/* Wide tables scroll sideways instead of widening the page on phones */
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
 .prose h1,
 .prose h2,
 .prose h3,
